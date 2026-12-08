@@ -1,0 +1,1380 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking & Telegram Channel Alert</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn.secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn.secondary:hover {
+      background: #273549;
+    }
+
+    .btn.small {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .verify-box {
+      background: var(--card-2);
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .verify-box.active {
+      display: block;
+    }
+
+    .demo-code-hint {
+      font-size: 0.82rem;
+      color: var(--warning);
+      margin-top: 6px;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .status-msg.show {
+      display: block;
+    }
+
+    .status-msg.ok {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .status-msg.err {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .status-msg.info {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+    }
+
+    .config-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .config-panel.open {
+      display: block;
+    }
+
+    .config-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .bookings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .booking-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    .booking-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge.confirmed {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+    }
+
+    .badge.pending {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Quick Booking & Channel Alert</h1>
+        <p class="subtitle">Phone + Gmail verification with Telegram channel notifications</p>
+      </div>
+      <button class="btn secondary" id="toggleConfigBtn" type="button">Setup Config</button>
+    </header>
+
+    <!-- Telegram & Optional EmailJS Config -->
+    <section class="config-panel" id="configPanel">
+      <h2>Bot & Email Configuration (Saved in Browser)</h2>
+      <p class="subtitle" style="margin-bottom: 14px;">
+        Add your Telegram Bot Token and your Booking channel ID (such as <code>-1001234567890</code>). Optional EmailJS keys send real emails; otherwise a test code appears on screen.
+      </p>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="botToken">Telegram Bot Token</label>
+          <input id="botToken" type="password" placeholder="123456789:AAH..." />
+        </div>
+        <div class="field">
+          <label for="chatId">Telegram Channel Chat ID</label>
+          <input id="chatId" type="text" placeholder="-1001234567890 or @channelname" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="ejsPublicKey">EmailJS Public Key (Optional)</label>
+          <input id="ejsPublicKey" type="text" placeholder="Your EmailJS Public Key" />
+        </div>
+        <div class="field">
+          <label for="ejsServiceId">EmailJS Service ID (Optional)</label>
+          <input id="ejsServiceId" type="text" placeholder="service_xxxxxx" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ejsTemplateId">EmailJS Template ID (Optional)</label>
+        <input id="ejsTemplateId" type="text" placeholder="template_xxxxxx" />
+      </div>
+
+      <div class="config-actions">
+        <button class="btn" id="saveConfigBtn" type="button">Save Config</button>
+        <button class="btn secondary" id="testPingBtn" type="button">Send Test Channel Ping</button>
+      </div>
+      <div class="status-msg" id="configStatus"></div>
+    </section>
+
+    <div class="grid">
+      <!-- Booking Form -->
+      <section class="card">
+        <h2>Book an Appointment</h2>
+        <form id="bookingForm">
+          <div class="field">
+            <label for="customerName">Full Name</label>
+            <input id="customerName" type="text" required placeholder="Sokha Chan" />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="phoneNumber">Phone Number</label>
+              <input id="phoneNumber" type="tel" required placeholder="+855 12 345 678" />
+            </div>
+            <div class="field">
+              <label for="gmailAddress">Gmail Address</label>
+              <input id="gmailAddress" type="email" required placeholder="customer@gmail.com" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="serviceType">Service</label>
+            <select id="serviceType">
+              <option value="Consultation">Consultation</option>
+              <option value="Standard Session">Standard Session</option>
+              <option value="Custom Package">Custom Package</option>
+            </select>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="bookingDate">Date</label>
+              <input id="bookingDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="bookingTime">Time</label>
+              <input id="bookingTime" type="time" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Notes (Optional)</label>
+            <textarea id="notes" rows="2" placeholder="Any extra details..."></textarea>
+          </div>
+
+          <button class="btn" id="sendCodeBtn" type="submit">Send Gmail Verification Code</button>
+        </form>
+
+        <!-- Gmail Code Verification Step -->
+        <div class="verify-box" id="verifyBox">
+          <label for="verifyCodeInput">Enter 6-Digit Code Sent to Gmail</label>
+          <div class="row-2">
+            <input id="verifyCodeInput" type="text" maxlength="6" placeholder="123456" />
+            <button class="btn" id="confirmBookingBtn" type="button">Confirm & Alert Channel</button>
+          </div>
+          <div class="demo-code-hint" id="demoCodeHint"></div>
+        </div>
+
+        <div class="status-msg" id="formStatus"></div>
+      </section>
+
+      <!-- Saved Bookings -->
+      <section class="card">
+        <div class="list-header">
+          <h2>Bookings</h2>
+          <button class="btn secondary small" id="clearBookingsBtn" type="button">Clear</button>
+        </div>
+        <p class="muted">Confirmed bookings trigger a message to your Telegram channel.</p>
+        <div class="bookings-list" id="bookingsList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_CONFIG = "gh_booking_cfg_v1";
+    const STORAGE_BOOKINGS = "gh_booking_items_v1";
+
+    let pendingBooking = null;
+
+    const els = {
+      toggleConfigBtn: document.getElementById("toggleConfigBtn"),
+      configPanel: document.getElementById("configPanel"),
+      botToken: document.getElementById("botToken"),
+      chatId: document.getElementById("chatId"),
+      ejsPublicKey: document.getElementById("ejsPublicKey"),
+      ejsServiceId: document.getElementById("ejsServiceId"),
+      ejsTemplateId: document.getElementById("ejsTemplateId"),
+      saveConfigBtn: document.getElementById("saveConfigBtn"),
+      testPingBtn: document.getElementById("testPingBtn"),
+      configStatus: document.getElementById("configStatus"),
+      bookingForm: document.getElementById("bookingForm"),
+      sendCodeBtn: document.getElementById("sendCodeBtn"),
+      customerName: document.getElementById("customerName"),
+      phoneNumber: document.getElementById("phoneNumber"),
+      gmailAddress: document.getElementById("gmailAddress"),
+      serviceType: document.getElementById("serviceType"),
+      bookingDate: document.getElementById("bookingDate"),
+      bookingTime: document.getElementById("bookingTime"),
+      notes: document.getElementById("notes"),
+      verifyBox: document.getElementById("verifyBox"),
+      verifyCodeInput: document.getElementById("verifyCodeInput"),
+      confirmBookingBtn: document.getElementById("confirmBookingBtn"),
+      demoCodeHint: document.getElementById("demoCodeHint"),
+      formStatus: document.getElementById("formStatus"),
+      bookingsList: document.getElementById("bookingsList"),
+      clearBookingsBtn: document.getElementById("clearBookingsBtn")
+    };
+
+    function showStatus(el, message, type = "info") {
+      el.textContent = message;
+      el.className = `status-msg show ${type}`;
+    }
+
+    function getConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_CONFIG)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function loadConfigToInputs() {
+      const cfg = getConfig();
+      els.botToken.value = cfg.botToken || "";
+      els.chatId.value = cfg.chatId || "";
+      els.ejsPublicKey.value = cfg.ejsPublicKey || "";
+      els.ejsServiceId.value = cfg.ejsServiceId || "";
+      els.ejsTemplateId.value = cfg.ejsTemplateId || "";
+    }
+
+    function getBookings() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_BOOKINGS)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveBookings(items) {
+      localStorage.setItem(STORAGE_BOOKINGS, JSON.stringify(items));
+      renderBookings();
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str || "";
+      return div.innerHTML;
+    }
+
+    function renderBookings() {
+      const items = getBookings();
+      if (!items.length) {
+        els.bookingsList.innerHTML = `<p class="muted">No bookings yet.</p>`;
+        return;
+      }
+
+      els.bookingsList.innerHTML = items
+        .map(
+          (b) => `
+          <div class="booking-item">
+            <div class="booking-top">
+              <strong>${escapeHtml(b.name)}</strong>
+              <span class="badge ${b.status}">${escapeHtml(b.status.toUpperCase())}</span>
+            </div>
+            <div>${escapeHtml(b.service)} — ${escapeHtml(b.date)} at ${escapeHtml(b.time)}</div>
+            <div class="muted">Phone: ${escapeHtml(b.phone)} | Gmail: ${escapeHtml(b.gmail)}</div>
+            ${b.notes ? `<div class="muted">Note: ${escapeHtml(b.notes)}</div>` : ""}
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    async function sendTelegramMessage(text) {
+      const cfg = getConfig();
+      const token = (cfg.botToken || "").trim();
+      const chatId = (cfg.chatId || "").trim();
+
+      if (!token || !chatId) {
+        throw new Error("Missing Telegram Bot Token or Channel Chat ID in Setup Config.");
+      }
+
+      const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.description || "Telegram API rejected the request.");
+      }
+    }
+
+    async function sendEmailJsCode(booking, code) {
+      const cfg = getConfig();
+      if (!cfg.ejsPublicKey || !cfg.ejsServiceId || !cfg.ejsTemplateId) {
+        return false;
+      }
+
+      const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lib_version: "4.4.1",
+          user_id: cfg.ejsPublicKey.trim(),
+          service_id: cfg.ejsServiceId.trim(),
+          template_id: cfg.ejsTemplateId.trim(),
+          template_params: {
+            to_name: booking.name,
+            to_email: booking.gmail,
+            verification_code: code,
+            service_name: booking.service,
+            booking_date: booking.date,
+            booking_time: booking.time
+          }
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error("EmailJS failed to send verification email.");
+      }
+      return true;
+    }
+
+    els.toggleConfigBtn.addEventListener("click", () => {
+      els.configPanel.classList.toggle("open");
+    });
+
+    els.saveConfigBtn.addEventListener("click", () => {
+      const cfg = {
+        botToken: els.botToken.value.trim(),
+        chatId: els.chatId.value.trim(),
+        ejsPublicKey: els.ejsPublicKey.value.trim(),
+        ejsServiceId: els.ejsServiceId.value.trim(),
+        ejsTemplateId: els.ejsTemplateId.value.trim()
+      };
+      localStorage.setItem(STORAGE_CONFIG, JSON.stringify(cfg));
+      showStatus(els.configStatus, "Configuration saved in this browser.", "ok");
+    });
+
+    els.testPingBtn.addEventListener("click", async () => {
+      // Save current inputs first so testing works immediately
+      localStorage.setItem(
+        STORAGE_CONFIG,
+        JSON.stringify({
+          botToken: els.botToken.value.trim(),
+          chatId: els.chatId.value.trim(),
+          ejsPublicKey: els.ejsPublicKey.value.trim(),
+          ejsServiceId: els.ejsServiceId.value.trim(),
+          ejsTemplateId: els.ejsTemplateId.value.trim()
+        })
+      );
+
+      els.testPingBtn.disabled = true;
+      try {
+        await sendTelegramMessage("✅ Test alert: Your booking page is connected to this Telegram channel.");
+        showStatus(els.configStatus, "Test message sent to your Telegram channel!", "ok");
+      } catch (err) {
+        showStatus(els.configStatus, err.message, "err");
+      } finally {
+        els.testPingBtn.disabled = false;
+      }
+    });
+
+    els.bookingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+
+      pendingBooking = {
+        id: Date.now(),
+        name: els.customerName.value.trim(),
+        phone: els.phoneNumber.value.trim(),
+        gmail: els.gmailAddress.value.trim(),
+        service: els.serviceType.value,
+        date: els.bookingDate.value,
+        time: els.bookingTime.value,
+        notes: els.notes.value.trim(),
+        code,
+        status: "pending"
+      };
+
+      els.sendCodeBtn.disabled = true;
+      try {
+        const sentViaEmail = await sendEmailJsCode(pendingBooking, code);
+        els.verifyBox.classList.add("active");
+        els.verifyCodeInput.value = "";
+        els.verifyCodeInput.focus();
+
+        if (sentViaEmail) {
+          els.demoCodeHint.textContent = `Verification code sent to ${pendingBooking.gmail}.`;
+          showStatus(els.formStatus, "Code sent to Gmail. Enter it below to confirm.", "info");
+        } else {
+          els.demoCodeHint.textContent = `Test mode (no EmailJS configured): Your code is ${code}`;
+          showStatus(els.formStatus, "Test code generated. Enter it below to confirm.", "info");
+        }
+      } catch (err) {
+        showStatus(els.formStatus, err.message, "err");
+      } finally {
+        els.sendCodeBtn.disabled = false;
+      }
+    });
+
+    els.confirmBookingBtn.addEventListener("click", async () => {
+      if (!pendingBooking) {
+        showStatus(els.formStatus, "Please fill out the booking form first.", "err");
+        return;
+      }
+
+      const entered = els.verifyCodeInput.value.trim();
+      if (entered !== pendingBooking.code) {
+        showStatus(els.formStatus, "Incorrect verification code. Check and try again.", "err");
+        return;
+      }
+
+      els.confirmBookingBtn.disabled = true;
+      try {
+        const alertText = [
+          "📅 NEW CONFIRMED BOOKING",
+          `Name: ${pendingBooking.name}`,
+          `Phone: ${pendingBooking.phone}`,
+          `Gmail: ${pendingBooking.gmail}`,
+          `Service: ${pendingBooking.service}`,
+          `Date & Time: ${pendingBooking.date} at ${pendingBooking.time}`,
+          pendingBooking.notes ? `Notes: ${pendingBooking.notes}` : null
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        await sendTelegramMessage(alertText);
+
+        const confirmedItem = { ...pendingBooking, status: "confirmed" };
+        delete confirmedItem.code;
+
+        const existing = getBookings();
+        saveBookings([confirmedItem, ...existing]);
+
+        pendingBooking = null;
+        els.verifyBox.classList.remove("active");
+        els.demoCodeHint.textContent = "";
+        els.bookingForm.reset();
+        showStatus(els.formStatus, "Booking confirmed and sent to Telegram channel!", "ok");
+      } catch (err) {
+        showStatus(els.formStatus, err.message, "err");
+      } finally {
+        els.confirmBookingBtn.disabled = false;
+      }
+    });
+
+    els.clearBookingsBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_BOOKINGS);
+      renderBookings();
+    });
+
+    // Default date to today
+    els.bookingDate.value = new Date().toISOString().split("T")[0];
+    loadConfigToInputs();
+    renderBookings();
+  </script>
+</body>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking & Telegram Channel Alert</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn.secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn.secondary:hover {
+      background: #273549;
+    }
+
+    .btn.small {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .verify-box {
+      background: var(--card-2);
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .verify-box.active {
+      display: block;
+    }
+
+    .demo-code-hint {
+      font-size: 0.82rem;
+      color: var(--warning);
+      margin-top: 6px;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .status-msg.show {
+      display: block;
+    }
+
+    .status-msg.ok {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .status-msg.err {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .status-msg.info {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+    }
+
+    .config-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .config-panel.open {
+      display: block;
+    }
+
+    .config-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .bookings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .booking-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    .booking-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge.confirmed {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+    }
+
+    .badge.pending {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Quick Booking & Channel Alert</h1>
+        <p class="subtitle">Phone + Gmail verification with Telegram channel notifications</p>
+      </div>
+      <button class="btn secondary" id="toggleConfigBtn" type="button">Setup Config</button>
+    </header>
+
+    <!-- Telegram & Optional EmailJS Config -->
+    <section class="config-panel" id="configPanel">
+      <h2>Bot & Email Configuration (Saved in Browser)</h2>
+      <p class="subtitle" style="margin-bottom: 14px;">
+        Add your Telegram Bot Token and your Booking channel ID (such as <code>-1001234567890</code>). Optional EmailJS keys send real emails; otherwise a test code appears on screen.
+      </p>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="botToken">Telegram Bot Token</label>
+          <input id="botToken" type="password" placeholder="123456789:AAH..." />
+        </div>
+        <div class="field">
+          <label for="chatId">Telegram Channel Chat ID</label>
+          <input id="chatId" type="text" placeholder="-1001234567890 or @channelname" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="ejsPublicKey">EmailJS Public Key (Optional)</label>
+          <input id="ejsPublicKey" type="text" placeholder="Your EmailJS Public Key" />
+        </div>
+        <div class="field">
+          <label for="ejsServiceId">EmailJS Service ID (Optional)</label>
+          <input id="ejsServiceId" type="text" placeholder="service_xxxxxx" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ejsTemplateId">EmailJS Template ID (Optional)</label>
+        <input id="ejsTemplateId" type="text" placeholder="template_xxxxxx" />
+      </div>
+
+      <div class="config-actions">
+        <button class="btn" id="saveConfigBtn" type="button">Save Config</button>
+        <button class="btn secondary" id="testPingBtn" type="button">Send Test Channel Ping</button>
+      </div>
+      <div class="status-msg" id="configStatus"></div>
+    </section>
+
+    <div class="grid">
+      <!-- Booking Form -->
+      <section class="card">
+        <h2>Book an Appointment</h2>
+        <form id="bookingForm">
+          <div class="field">
+            <label for="customerName">Full Name</label>
+            <input id="customerName" type="text" required placeholder="Sokha Chan" />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="phoneNumber">Phone Number</label>
+              <input id="phoneNumber" type="tel" required placeholder="+855 12 345 678" />
+            </div>
+            <div class="field">
+              <label for="gmailAddress">Gmail Address</label>
+              <input id="gmailAddress" type="email" required placeholder="customer@gmail.com" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="serviceType">Service</label>
+            <select id="serviceType">
+              <option value="Consultation">Consultation</option>
+              <option value="Standard Session">Standard Session</option>
+              <option value="Custom Package">Custom Package</option>
+            </select>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="bookingDate">Date</label>
+              <input id="bookingDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="bookingTime">Time</label>
+              <input id="bookingTime" type="time" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Notes (Optional)</label>
+            <textarea id="notes" rows="2" placeholder="Any extra details..."></textarea>
+          </div>
+
+          <button class="btn" id="sendCodeBtn" type="submit">Send Gmail Verification Code</button>
+        </form>
+
+        <!-- Gmail Code Verification Step -->
+        <div class="verify-box" id="verifyBox">
+          <label for="verifyCodeInput">Enter 6-Digit Code Sent to Gmail</label>
+          <div class="row-2">
+            <input id="verifyCodeInput" type="text" maxlength="6" placeholder="123456" />
+            <button class="btn" id="confirmBookingBtn" type="button">Confirm & Alert Channel</button>
+          </div>
+          <div class="demo-code-hint" id="demoCodeHint"></div>
+        </div>
+
+        <div class="status-msg" id="formStatus"></div>
+      </section>
+
+      <!-- Saved Bookings -->
+      <section class="card">
+        <div class="list-header">
+          <h2>Bookings</h2>
+          <button class="btn secondary small" id="clearBookingsBtn" type="button">Clear</button>
+        </div>
+        <p class="muted">Confirmed bookings trigger a message to your Telegram channel.</p>
+        <div class="bookings-list" id="bookingsList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_CONFIG = "gh_booking_cfg_v1";
+    const STORAGE_BOOKINGS = "gh_booking_items_v1";
+
+    let pendingBooking = null;
+
+    const els = {
+      toggleConfigBtn: document.getElementById("toggleConfigBtn"),
+      configPanel: document.getElementById("configPanel"),
+      botToken: document.getElementById("botToken"),
+      chatId: document.getElementById("chatId"),
+      ejsPublicKey: document.getElementById("ejsPublicKey"),
+      ejsServiceId: document.getElementById("ejsServiceId"),
+      ejsTemplateId: document.getElementById("ejsTemplateId"),
+      saveConfigBtn: document.getElementById("saveConfigBtn"),
+      testPingBtn: document.getElementById("testPingBtn"),
+      configStatus: document.getElementById("configStatus"),
+      bookingForm: document.getElementById("bookingForm"),
+      sendCodeBtn: document.getElementById("sendCodeBtn"),
+      customerName: document.getElementById("customerName"),
+      phoneNumber: document.getElementById("phoneNumber"),
+      gmailAddress: document.getElementById("gmailAddress"),
+      serviceType: document.getElementById("serviceType"),
+      bookingDate: document.getElementById("bookingDate"),
+      bookingTime: document.getElementById("bookingTime"),
+      notes: document.getElementById("notes"),
+      verifyBox: document.getElementById("verifyBox"),
+      verifyCodeInput: document.getElementById("verifyCodeInput"),
+      confirmBookingBtn: document.getElementById("confirmBookingBtn"),
+      demoCodeHint: document.getElementById("demoCodeHint"),
+      formStatus: document.getElementById("formStatus"),
+      bookingsList: document.getElementById("bookingsList"),
+      clearBookingsBtn: document.getElementById("clearBookingsBtn")
+    };
+
+    function showStatus(el, message, type = "info") {
+      el.textContent = message;
+      el.className = `status-msg show ${type}`;
+    }
+
+    function getConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_CONFIG)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function loadConfigToInputs() {
+      const cfg = getConfig();
+      els.botToken.value = cfg.botToken || "";
+      els.chatId.value = cfg.chatId || "";
+      els.ejsPublicKey.value = cfg.ejsPublicKey || "";
+      els.ejsServiceId.value = cfg.ejsServiceId || "";
+      els.ejsTemplateId.value = cfg.ejsTemplateId || "";
+    }
+
+    function getBookings() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_BOOKINGS)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveBookings(items) {
+      localStorage.setItem(STORAGE_BOOKINGS, JSON.stringify(items));
+      renderBookings();
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str || "";
+      return div.innerHTML;
+    }
+
+    function renderBookings() {
+      const items = getBookings();
+      if (!items.length) {
+        els.bookingsList.innerHTML = `<p class="muted">No bookings yet.</p>`;
+        return;
+      }
+
+      els.bookingsList.innerHTML = items
+        .map(
+          (b) => `
+          <div class="booking-item">
+            <div class="booking-top">
+              <strong>${escapeHtml(b.name)}</strong>
+              <span class="badge ${b.status}">${escapeHtml(b.status.toUpperCase())}</span>
+            </div>
+            <div>${escapeHtml(b.service)} — ${escapeHtml(b.date)} at ${escapeHtml(b.time)}</div>
+            <div class="muted">Phone: ${escapeHtml(b.phone)} | Gmail: ${escapeHtml(b.gmail)}</div>
+            ${b.notes ? `<div class="muted">Note: ${escapeHtml(b.notes)}</div>` : ""}
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    async function sendTelegramMessage(text) {
+      const cfg = getConfig();
+      const token = (cfg.botToken || "").trim();
+      const chatId = (cfg.chatId || "").trim();
+
+      if (!token || !chatId) {
+        throw new Error("Missing Telegram Bot Token or Channel Chat ID in Setup Config.");
+      }
+
+      const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.description || "Telegram API rejected the request.");
+      }
+    }
+
+    async function sendEmailJsCode(booking, code) {
+      const cfg = getConfig();
+      if (!cfg.ejsPublicKey || !cfg.ejsServiceId || !cfg.ejsTemplateId) {
+        return false;
+      }
+
+      const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lib_version: "4.4.1",
+          user_id: cfg.ejsPublicKey.trim(),
+          service_id: cfg.ejsServiceId.trim(),
+          template_id: cfg.ejsTemplateId.trim(),
+          template_params: {
+            to_name: booking.name,
+            to_email: booking.gmail,
+            verification_code: code,
+            service_name: booking.service,
+            booking_date: booking.date,
+            booking_time: booking.time
+          }
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error("EmailJS failed to send verification email.");
+      }
+      return true;
+    }
+
+    els.toggleConfigBtn.addEventListener("click", () => {
+      els.configPanel.classList.toggle("open");
+    });
+
+    els.saveConfigBtn.addEventListener("click", () => {
+      const cfg = {
+        botToken: els.botToken.value.trim(),
+        chatId: els.chatId.value.trim(),
+        ejsPublicKey: els.ejsPublicKey.value.trim(),
+        ejsServiceId: els.ejsServiceId.value.trim(),
+        ejsTemplateId: els.ejsTemplateId.value.trim()
+      };
+      localStorage.setItem(STORAGE_CONFIG, JSON.stringify(cfg));
+      showStatus(els.configStatus, "Configuration saved in this browser.", "ok");
+    });
+
+    els.testPingBtn.addEventListener("click", async () => {
+      // Save current inputs first so testing works immediately
+      localStorage.setItem(
+        STORAGE_CONFIG,
+        JSON.stringify({
+          botToken: els.botToken.value.trim(),
+          chatId: els.chatId.value.trim(),
+          ejsPublicKey: els.ejsPublicKey.value.trim(),
+          ejsServiceId: els.ejsServiceId.value.trim(),
+          ejsTemplateId: els.ejsTemplateId.value.trim()
+        })
+      );
+
+      els.testPingBtn.disabled = true;
+      try {
+        await sendTelegramMessage("✅ Test alert: Your booking page is connected to this Telegram channel.");
+        showStatus(els.configStatus, "Test message sent to your Telegram channel!", "ok");
+      } catch (err) {
+        showStatus(els.configStatus, err.message, "err");
+      } finally {
+        els.testPingBtn.disabled = false;
+      }
+    });
+
+    els.bookingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+
+      pendingBooking = {
+        id: Date.now(),
+        name: els.customerName.value.trim(),
+        phone: els.phoneNumber.value.trim(),
+        gmail: els.gmailAddress.value.trim(),
+        service: els.serviceType.value,
+        date: els.bookingDate.value,
+        time: els.bookingTime.value,
+        notes: els.notes.value.trim(),
+        code,
+        status: "pending"
+      };
+
+      els.sendCodeBtn.disabled = true;
+      try {
+        const sentViaEmail = await sendEmailJsCode(pendingBooking, code);
+        els.verifyBox.classList.add("active");
+        els.verifyCodeInput.value = "";
+        els.verifyCodeInput.focus();
+
+        if (sentViaEmail) {
+          els.demoCodeHint.textContent = `Verification code sent to ${pendingBooking.gmail}.`;
+          showStatus(els.formStatus, "Code sent to Gmail. Enter it below to confirm.", "info");
+        } else {
+          els.demoCodeHint.textContent = `Test mode (no EmailJS configured): Your code is ${code}`;
+          showStatus(els.formStatus, "Test code generated. Enter it below to confirm.", "info");
+        }
+      } catch (err) {
+        showStatus(els.formStatus, err.message, "err");
+      } finally {
+        els.sendCodeBtn.disabled = false;
+      }
+    });
+
+    els.confirmBookingBtn.addEventListener("click", async () => {
+      if (!pendingBooking) {
+        showStatus(els.formStatus, "Please fill out the booking form first.", "err");
+        return;
+      }
+
+      const entered = els.verifyCodeInput.value.trim();
+      if (entered !== pendingBooking.code) {
+        showStatus(els.formStatus, "Incorrect verification code. Check and try again.", "err");
+        return;
+      }
+
+      els.confirmBookingBtn.disabled = true;
+      try {
+        const alertText = [
+          "📅 NEW CONFIRMED BOOKING",
+          `Name: ${pendingBooking.name}`,
+          `Phone: ${pendingBooking.phone}`,
+          `Gmail: ${pendingBooking.gmail}`,
+          `Service: ${pendingBooking.service}`,
+          `Date & Time: ${pendingBooking.date} at ${pendingBooking.time}`,
+          pendingBooking.notes ? `Notes: ${pendingBooking.notes}` : null
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        await sendTelegramMessage(alertText);
+
+        const confirmedItem = { ...pendingBooking, status: "confirmed" };
+        delete confirmedItem.code;
+
+        const existing = getBookings();
+        saveBookings([confirmedItem, ...existing]);
+
+        pendingBooking = null;
+        els.verifyBox.classList.remove("active");
+        els.demoCodeHint.textContent = "";
+        els.bookingForm.reset();
+        showStatus(els.formStatus, "Booking confirmed and sent to Telegram channel!", "ok");
+      } catch (err) {
+        showStatus(els.formStatus, err.message, "err");
+      } finally {
+        els.confirmBookingBtn.disabled = false;
+      }
+    });
+
+    els.clearBookingsBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_BOOKINGS);
+      renderBookings();
+    });
+
+    // Default date to today
+    els.bookingDate.value = new Date().toISOString().split("T")[0];
+    loadConfigToInputs();
+    renderBookings();
+  </script>
+</body>
+>>>>>>> 5e2f61c3693aa5448c1bb801a394a4151a58c93b
+</html>
